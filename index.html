@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>德扑胜率计算器</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='48' font-size='48'%3E%E2%99%A0%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles.css?v=4" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="top-bar">
+        <div class="brand">
+          <h1>德扑胜率</h1>
+          <span id="status" class="status">等待输入手牌</span>
+        </div>
+
+        <div class="actions">
+          <button id="calculate" class="primary-button" type="button">计算胜率</button>
+          <button id="random-hand" class="secondary-button" type="button">随机手牌</button>
+          <button id="random-board" class="secondary-button" type="button">随机公共牌</button>
+          <button id="clear" class="ghost-button" type="button">清空</button>
+        </div>
+      </header>
+
+      <section class="summary-card" aria-label="胜率结果">
+        <div>
+          <span>胜率</span>
+          <strong id="win-rate">--</strong>
+        </div>
+        <div>
+          <span>平局</span>
+          <strong id="tie-rate">--</strong>
+        </div>
+        <div>
+          <span>输率</span>
+          <strong id="loss-rate">--</strong>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <section class="left-panel">
+          <section class="control-panel">
+            <div class="selected-grid">
+              <div class="selected-row hero-row">
+                <span>我的手牌</span>
+                <div id="hero-cards" class="selected-cards muted">请选择 2 张</div>
+              </div>
+              <div class="selected-row board-row">
+                <span>公共牌</span>
+                <div id="board-cards" class="selected-cards muted">可选 0-5 张</div>
+              </div>
+              <div class="selected-row hand-row">
+                <span>当前牌型</span>
+                <strong id="current-hand">--</strong>
+              </div>
+            </div>
+
+            <div class="segment-control" aria-label="选择手牌或公共牌">
+              <button class="segment active" type="button" data-target="hero">选手牌</button>
+              <button class="segment" type="button" data-target="board">选公共牌</button>
+            </div>
+
+            <div class="settings-grid">
+              <label>
+                <span>总人数（含你）</span>
+                <select id="player-count">
+                  <option value="2">2 人局</option>
+                  <option value="3">3 人局</option>
+                  <option value="4">4 人局</option>
+                  <option value="5">5 人局</option>
+                  <option value="6" selected>6 人局</option>
+                  <option value="7">7 人局</option>
+                  <option value="8">8 人局</option>
+                  <option value="9">9 人局</option>
+                </select>
+              </label>
+
+              <label>
+                <span>模拟次数：<b id="simulation-label">50,000</b></span>
+                <input id="simulation-count" type="range" min="5000" max="200000" step="5000" value="50000" />
+              </label>
+            </div>
+          </section>
+
+          <section class="results-panel">
+            <div class="metric-grid">
+              <article>
+                <span>胜 / 平 / 负</span>
+                <strong id="record">--</strong>
+              </article>
+              <article>
+                <span>对手</span>
+                <strong id="opponent-count">5</strong>
+              </article>
+              <article>
+                <span>公共牌</span>
+                <strong id="board-count">0 / 5</strong>
+              </article>
+            </div>
+
+            <div class="distribution-card">
+              <h2>最终牌型分布</h2>
+              <div id="hand-distribution" class="distribution-list">
+                <p class="empty-state">计算后显示分布。</p>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <section class="card-panel">
+          <div class="deck-header">
+            <div>
+              <h2>牌面</h2>
+              <p id="selection-hint">先选择你的 2 张手牌。</p>
+            </div>
+            <span id="known-count" class="pill">已知 0 张</span>
+          </div>
+
+          <div id="deck" class="deck-grid" aria-label="扑克牌列表"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js?v=2"></script>
+  </body>
+</html>
